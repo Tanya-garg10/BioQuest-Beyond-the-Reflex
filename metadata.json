@@ -1,0 +1,6 @@
+{
+  "name": "BioQuest — Beyond the Reflex",
+  "description": "An immersive 3D camera-powered sci-fi adventure game integrating the Presage SmartSpectra SDK architecture to transform human signals into interactive BioVerse mechanics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

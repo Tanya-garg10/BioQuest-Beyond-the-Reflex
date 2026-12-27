@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bq-obsidian: #080910;
+    --bq-space: #101322;
+    --bq-cyan: #42e8ff;
+    --bq-violet: #9270ff;
+    --bq-blue: #526dff;
+    --bq-white: #f2f4ff;
+    --bq-lavender: #9296b5;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-hud: 'Orbitron', sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bq-obsidian);
+    color: var(--bq-white);
+    font-family: var(--font-body);
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hud {
+    font-family: var(--font-hud);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-hud);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.bio-scroll::-webkit-scrollbar-track {
+  background: rgba(16, 19, 34, 0.5);
+}
+
+.bio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(66, 232, 255, 0.25);
+  border-radius: 999px;
+}
+
+.bio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(66, 232, 255, 0.48);
+}
+
+@keyframes bioKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bioWaveShift {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes bioSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bioBreathScale {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.animate-bio-kenburns {
+  animation: bioKenBurns 26s ease-in-out infinite;
+}
+
+.animate-bio-wave {
+  animation: bioWaveShift 2.8s linear infinite;
+}
+
+.animate-bio-spin {
+  animation: bioSpinSlow 30s linear infinite;
+}
+
+.animate-bio-breath {
+  animation: bioBreathScale 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bio-kenburns,
+  .animate-bio-wave,
+  .animate-bio-spin,
+  .animate-bio-breath {
+    animation: none !important;
+  }
+}
